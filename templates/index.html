@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Todo App Go</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-dark">
+
+<div class="container vh-100 d-flex justify-content-center align-items-center">
+
+<div class="card bg-secondary text-light shadow" style="width: 500px;">
+<div class="card-body">
+
+<h2 class="text-center mb-4">Todo List 🚀</h2>
+
+<form method="POST" action="/add" class="input-group mb-3">
+    <input type="text" name="todo" class="form-control" placeholder="Tambah tugas..." required>
+    <button class="btn btn-success">Tambah</button>
+</form>
+
+<ul class="list-group">
+
+{{range .}}
+<li class="list-group-item d-flex justify-content-between align-items-center">
+
+    <div class="d-flex align-items-center gap-2">
+
+        <form method="POST" action="/toggle">
+            <input type="hidden" name="id" value="{{.ID}}">
+            <input type="checkbox" onChange="this.form.submit()" {{if .Completed}}checked{{end}}>
+        </form>
+
+        <span {{if .Completed}}style="text-decoration: line-through;"{{end}}>
+            {{.Text}}
+        </span>
+
+    </div>
+
+    <div class="d-flex gap-2">
+
+        <form method="POST" action="/edit" class="d-flex">
+            <input type="hidden" name="id" value="{{.ID}}">
+            <input type="text" name="text" class="form-control form-control-sm me-1" placeholder="Edit" required>
+            <button class="btn btn-primary btn-sm">Edit</button>
+        </form>
+
+        <form method="POST" action="/delete">
+            <input type="hidden" name="id" value="{{.ID}}">
+            <button class="btn btn-danger btn-sm">X</button>
+        </form>
+
+    </div>
+
+</li>
+{{end}}
+
+</ul>
+
+</div>
+</div>
+
+</div>
+
+</body>
+</html>
